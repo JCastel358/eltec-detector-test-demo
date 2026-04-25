@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eltec Adaptive Detector Test Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-lockup" aria-label="Eltec Instruments">
+        <img class="brand-logo" src="assets/eltec-logo-transparent.webp" alt="Eltec Instruments Logo">
+        <div>
+          <p class="eyebrow">Pyroelectric detector verification</p>
+          <h1>Adaptive tray test demo</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="view-toggles" aria-label="Dashboard panels">
+          <button type="button" class="view-toggle" id="toggleProfileButton" aria-pressed="false">Hide profile</button>
+          <button type="button" class="view-toggle" id="toggleEngineeringButton" aria-pressed="false">Hide details</button>
+        </div>
+        <div class="run-state" id="runState" data-state="READY">
+          <span class="state-dot"></span>
+          <strong>READY</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-band" aria-labelledby="setupTitle">
+        <div class="section-heading">
+          <h2 id="setupTitle">Setup</h2>
+          <p>Model-aware profiles for Eltec Models 400 and 405.</p>
+        </div>
+
+        <form class="controls" id="controls">
+          <fieldset class="segmented-field">
+            <legend>Model</legend>
+            <label>
+              <input type="radio" name="model" value="400" checked>
+              <span>400</span>
+            </label>
+            <label>
+              <input type="radio" name="model" value="405">
+              <span>405</span>
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>Rows</span>
+            <input id="rowsInput" type="number" min="1" max="10" step="1" value="5">
+          </label>
+          <label class="field">
+            <span>Columns</span>
+            <input id="colsInput" type="number" min="1" max="10" step="1" value="5">
+          </label>
+          <label class="field">
+            <span>Test freq. Hz</span>
+            <input id="freqInput" type="number" min="0.05" max="1000" step="0.05" value="10">
+          </label>
+          <label class="field">
+            <span>Incident power uW</span>
+            <input id="powerInput" type="number" min="0.01" max="1000" step="0.01" value="1">
+          </label>
+          <label class="field">
+            <span>Min periods</span>
+            <input id="minPeriodsInput" type="number" min="3" max="50" step="1" value="3">
+          </label>
+          <label class="field">
+            <span>Max periods</span>
+            <input id="maxPeriodsInput" type="number" min="3" max="50" step="1" value="50">
+          </label>
+          <label class="field">
+            <span>Settle periods</span>
+            <input id="settlePeriodsInput" type="number" min="0" max="25" step="1" value="19">
+          </label>
+
+          <div class="button-row">
+            <button type="button" class="secondary" id="buildTrayButton">Build tray</button>
+            <button type="button" class="primary" id="startButton">Start test</button>
+            <button type="button" class="secondary" id="resetButton">Reset</button>
+            <button type="button" class="secondary" id="exportButton" disabled>Export failures CSV</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="profile-band" aria-labelledby="profileTitle">
+        <div class="section-heading">
+          <h2 id="profileTitle">Active Profile</h2>
+          <p id="profileSubtitle">Single 2mm UV/Visible/IR detector with external readout.</p>
+        </div>
+        <dl class="profile-grid" id="profileGrid"></dl>
+      </section>
+
+      <section class="operator-band" aria-labelledby="operatorTitle">
+        <div class="section-heading">
+          <h2 id="operatorTitle">Operator View</h2>
+          <p id="traySummary">25 sensors loaded.</p>
+        </div>
+
+        <div class="summary-strip">
+          <div>
+            <span>Total</span>
+            <strong id="totalCount">25</strong>
+          </div>
+          <div>
+            <span>Pass</span>
+            <strong id="passCount">0</strong>
+          </div>
+          <div>
+            <span>Fail</span>
+            <strong id="failCount">0</strong>
+          </div>
+          <div>
+            <span>Retest</span>
+            <strong id="retestCount">0</strong>
+          </div>
+        </div>
+
+        <div class="operator-layout">
+          <div>
+            <div class="tray-toolbar">
+              <span>Tray map</span>
+              <span id="selectedLabel">Select a sensor</span>
+            </div>
+            <div class="sensor-grid" id="sensorGrid" aria-live="polite"></div>
+          </div>
+
+          <aside class="removal-panel" aria-labelledby="removalTitle">
+            <h3 id="removalTitle">Removal list</h3>
+            <ol id="removalList"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="engineering-band" aria-labelledby="engineeringTitle">
+        <div class="section-heading">
+          <h2 id="engineeringTitle">Behind The Scenes</h2>
+          <p>Each selected sensor shows ADC samples, fitted sine, and pass/fail evidence.</p>
+        </div>
+
+        <div class="engineering-layout">
+          <div class="waveform-panel">
+            <canvas id="waveformCanvas" width="900" height="360" aria-label="Raw ADC waveform and sine fit"></canvas>
+          </div>
+
+          <div class="details-panel">
+            <h3 id="detailTitle">No sensor selected</h3>
+            <dl class="metric-list" id="metricList"></dl>
+            <p class="reason-text" id="reasonText">Run a test, then select a tray position.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
